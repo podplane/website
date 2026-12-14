@@ -40,11 +40,11 @@ jobs:
       - name: Install Dart Sass
         run: sudo snap install dart-sass
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           submodules: recursive
       - name: Checkout podplane docs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           repository: podplane/podplane
           path: podplane
@@ -55,10 +55,10 @@ jobs:
           # Remove the external mount since docs are now copied locally
           sed -i '/source: \.\.\/podplane\/docs/,+1d' hugo.yaml
       - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
+        uses: oven-sh/setup-bun@v2.2.0
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v5.0.0
       - name: Install Node.js dependencies
         run: bun install --frozen-lockfile
       - name: Build with Hugo
@@ -70,7 +70,7 @@ jobs:
             --minify \
             --baseURL "https://podplane.dev/"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v3.0.1
         with:
           path: ./public
 
@@ -84,4 +84,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v4.0.5
