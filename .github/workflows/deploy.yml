@@ -70,7 +70,7 @@ jobs:
             --minify \
             --baseURL "https://podplane.dev/"
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3.0.1
+        uses: actions/upload-pages-artifact@v5.0.0
         with:
           path: ./public
 
